@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMaster - Todo App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="dashboard-page">
+    <div class="app-layout">
+        <!-- Left Sidebar -->
+        <aside class="sidebar-left">
+            <div class="brand">
+                <i class="fa-solid fa-check-double"></i>
+                <h2>TaskMaster</h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-filter="all">
+                    <i class="fa-solid fa-list"></i> All Tasks
+                </a>
+                <a href="#" class="nav-item" data-filter="pending">
+                    <i class="fa-regular fa-circle"></i> Pending
+                </a>
+                <a href="#" class="nav-item" data-filter="completed">
+                    <i class="fa-regular fa-circle-check"></i> Completed
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Center content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="date-display" id="current-date"></div>
+                <!-- Authentication Section at Top Right -->
+                <div id="auth-section">
+                    <button id="btn-show-login" class="btn-primary" onclick="window.openAuthModal('login')">
+                        Log In / Sign Up
+                    </button>
+                    <div id="user-profile-header" class="hidden flex-row-auto">
+                        <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                        <span class="user-name" id="display-user-name">Guest</span>
+                        <button onclick="window.logout()" class="btn-icon text-danger" title="Logout">
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <section class="task-input-section">
+                <!-- Task input is usable for testing -->
+                <form id="task-form" class="task-form">
+                    <input type="text" id="task-title" placeholder="Add a testing task..." required autocomplete="off">
+                    <input type="date" id="task-date" class="date-picker">
+                    <button type="submit" class="btn-primary" id="add-btn">
+                        <i class="fa-solid fa-plus"></i> Add
+                    </button>
+                </form>
+                <div id="app-message" class="hidden"></div>
+            </section>
+
+            <section class="task-list-section">
+                <div class="list-header">
+                    <h3 id="current-filter-title">All Tasks</h3>
+                    <div class="search-sort-group">
+                        <div class="search-box">
+                            <i class="fa-solid fa-search"></i>
+                            <input type="text" id="search-input" placeholder="Search tasks...">
+                        </div>
+                        <select id="sort-select" class="dropdown-select">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div id="task-list" class="task-list">
+                    <!-- Tasks will be rendered here by JS -->
+                </div>
+                
+                <div id="empty-state" class="empty-state">
+                    <div class="empty-icon">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
+                    <h4 id="empty-title">Please log in to manage tasks</h4>
+                    <p id="empty-subtitle">Your private workspace awaits.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Right sidebar -->
+        <aside class="sidebar-right">
+            <div class="stats-card">
+                <h3>Productivity Status</h3>
+                <div class="stat-item total">
+                    <span class="stat-label">Total Tasks</span>
+                    <span class="stat-value" id="stat-total">0</span>
+                </div>
+                <div class="stat-item pending">
+                    <span class="stat-label">Pending</span>
+                    <span class="stat-value" id="stat-pending">0</span>
+                </div>
+                <div class="stat-item completed">
+                    <span class="stat-label">Completed</span>
+                    <span class="stat-value" id="stat-completed">0</span>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-header">
+                        <span>Completion Rate</span>
+                        <span id="stat-percent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal hidden">
+        <div class="modal-overlay" onclick="window.closeAuthModal()"></div>
+        <div class="modal-content auth-box">
+            <button class="modal-close" onclick="window.closeAuthModal()"><i class="fa-solid fa-xmark"></i></button>
+            <h1 id="auth-title">Welcome Back</h1>
+            <p id="auth-subtitle">Log in to manage your tasks</p>
+            
+            <div id="message-container" class="hidden"></div>
+            
+            <form id="auth-form">
+                <div class="input-group hidden" id="name-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="John Doe">
+                </div>
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="name@example.com">
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" id="auth-submit" class="btn-primary">Log In</button>
+            </form>
+            
+            <p class="auth-toggle">
+                <span id="toggle-text">Don't have an account?</span>
+                <a href="#" id="toggle-link">Sign up</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
